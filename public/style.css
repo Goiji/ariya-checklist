@@ -24,6 +24,7 @@ h2{font-size:clamp(36px,5vw,68px)}
 h3{font-size:17px;font-weight:600}
 a{color:inherit;text-underline-offset:.25em}
 button{font:inherit;color:inherit;cursor:pointer}
+[tabindex="-1"]:focus{outline:0}
 :focus-visible{outline:3px solid currentColor;outline-offset:4px;border-radius:4px}
 section,footer{padding:clamp(64px,9vw,136px) var(--gutter)}
 .fine{font-size:14px;line-height:1.8;max-width:76ch}
@@ -97,13 +98,9 @@ label:hover .ring{stroke-width:3}
 input:checked+.mark .ring{opacity:0}
 input:checked+.mark :is(.enso,.tick){stroke-dashoffset:0}
 input:focus-visible+.mark{outline:3px solid var(--ink);outline-offset:3px;border-radius:50%}
-.memo{margin-left:68px}
-.memo summary{display:inline-flex;align-items:center;min-height:44px;font-size:14px;cursor:pointer;list-style:none;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.3em}
 summary::-webkit-details-marker{display:none}
-.memo.has summary{font-weight:600}
-textarea{display:block;width:100%;margin-bottom:12px;padding:12px 14px;border:1.5px solid var(--ink);border-radius:4px;background:rgba(255,255,255,.55);color:var(--ink);font:16px/1.7 Plex,sans-serif;resize:vertical}
-textarea:focus{background:#fff;outline:2px solid var(--ink);outline-offset:0}
-textarea::placeholder{color:#59465e;opacity:1}
+.why{display:inline-flex;align-items:center;min-height:44px;margin-left:68px;padding:0;border:0;background:none;font-size:15px;text-decoration:underline dotted 1.5px;text-underline-offset:.35em}
+.why:hover,.why.on{text-decoration-style:solid}
 .point{margin-top:28px;font-weight:600;max-width:56ch}
 .result{margin-top:clamp(32px,5vh,56px)}
 .result li{font:clamp(20px,2vw,29px)/1.6 var(--display);margin-top:8px}
@@ -123,6 +120,30 @@ dt{font-weight:600}
 .ring12 path{fill:none;stroke-width:9}
 .g0{stroke:#ff8b6e;fill:#ff8b6e}.g1{stroke:var(--water);fill:var(--water)}.g2{stroke:var(--marigold);fill:var(--marigold)}.g3{stroke:var(--lilac);fill:var(--lilac)}
 .chain dl div:nth-child(1) dt{color:#ffa78f}.chain dl div:nth-child(2) dt{color:var(--water)}.chain dl div:nth-child(3) dt{color:var(--marigold)}.chain dl div:nth-child(4) dt{color:var(--lilac)}
+.link12{cursor:pointer;outline:none}
+.link12 circle{transform-box:fill-box;transform-origin:center;transition:transform .25s cubic-bezier(.3,1.6,.5,1)}
+.link12.on circle{transform:scale(1.8)}
+.link12.on text{text-decoration:underline;text-underline-offset:.3em}
+.link12:focus-visible rect{stroke:#fff;stroke-width:2;rx:8px}
+.hint{font-size:18px;opacity:.85;pointer-events:none}
+.chain dt button{border:0;background:none;padding:6px 0;color:inherit;font-weight:600;text-decoration:underline dotted 1.5px;text-underline-offset:.35em}
+.chain dt button.on{text-decoration-style:solid}
+
+/* การ์ดอธิบายคำ */
+.tip{--c:#ff8b6e;position:absolute;z-index:6;width:min(350px,calc(100vw - 32px));border-radius:14px;background:var(--white);color:var(--ink);box-shadow:0 18px 44px rgba(10,20,30,.42);font-size:15.5px;line-height:1.75;animation:tip .2s ease-out}
+.tip[hidden]{display:none}
+.tip::before{content:"";position:absolute;left:calc(var(--ax) - 9px);top:-8px;width:18px;height:18px;border-radius:3px;background:var(--c);transform:rotate(45deg)}
+.tip.up::before{top:auto;bottom:-8px;background:var(--white)}
+.tip.loose::before{display:none}
+.tip header{position:relative;padding:12px 20px 10px;border-radius:14px 14px 0 0;background:var(--c)}
+.tip header b{display:block;font:400 27px/1.5 var(--display)}
+.tip header span{display:block;font-weight:600;line-height:1.6}
+.tip>p{padding:14px 20px 0}
+.tip .eg{margin:12px 20px 0;padding:10px 0 0;border-top:1px solid rgba(38,16,44,.25)}
+.tip>:last-child{padding-bottom:16px}
+.tip.wide{width:min(430px,calc(100vw - 32px))}
+.tip .eg b{display:block;font-size:14px}
+@keyframes tip{from{opacity:0;transform:translateY(6px)}}
 .path .fine{margin-top:clamp(40px,5vw,72px)}
 
 /* อริยสัจ และคำถาม */
@@ -178,6 +199,6 @@ footer .big{font:clamp(24px,3.2vw,46px)/1.6 var(--display);max-width:26em;margin
   .deep{margin-left:0;padding-right:0}
 }
 @media(max-width:380px){.map{--name:114px}.map li{font-size:12.5px;padding-left:10px}.heads a{font-size:11.5px;padding-left:2px}}
-@media(max-width:480px){.item label{gap:14px;grid-template-columns:42px minmax(0,1fr)}.mark{width:42px;height:42px}.memo{margin-left:56px}.two dl div{grid-template-columns:7.5em minmax(0,1fr)}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important}}
-@media print{canvas,.dock,.hero nav,.go,.links,.memo:not(.has),#reset{display:none!important}.stage{display:block}.hero{min-height:0}section,.hero,footer{background:#fff!important;color:#000!important;padding-block:24px}.caution h2,.path h3,.path dt{color:#000!important}.ring12{fill:#000}.item{break-inside:avoid}}
+@media(max-width:480px){.item label{gap:14px;grid-template-columns:42px minmax(0,1fr)}.mark{width:42px;height:42px}.why{margin-left:56px}.two dl div{grid-template-columns:7.5em minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
+@media print{canvas,.dock,.tip,.hint,.hero nav,.go,.links,.why,#reset{display:none!important}.stage{display:block}.hero{min-height:0}section,.hero,footer{background:#fff!important;color:#000!important;padding-block:24px}.caution h2,.path h3,.path dt{color:#000!important}.ring12{fill:#000}.item{break-inside:avoid}}

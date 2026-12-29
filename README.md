@@ -3,7 +3,7 @@
 เว็บ static ล้วน ไม่มีขั้นตอน build ไฟล์ทั้งหมดอยู่ใน `public/`
 
 - `index.html` เนื้อหา · `style.css` ดีไซน์ · `app.js` เช็คลิสต์และภาพเชือกสังโยชน์ (canvas)
-- เครื่องหมายและบันทึกเก็บใน localStorage ของผู้ใช้
+- เครื่องหมายเก็บใน localStorage ของผู้ใช้
 
 ## Cloudflare Pages
 
