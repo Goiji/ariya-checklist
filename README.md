@@ -5,15 +5,13 @@
 - `index.html` เนื้อหา · `style.css` ดีไซน์ · `app.js` เช็คลิสต์และภาพเชือกสังโยชน์ (canvas)
 - เครื่องหมายและบันทึกเก็บใน localStorage ของผู้ใช้
 
-## ขึ้น Cloudflare
+## Cloudflare Pages
 
-ที่ Cloudflare เลือก Workers & Pages แล้วเชื่อมกับ repo นี้
-
-- Workers: build command เว้นว่าง, deploy command `npx wrangler deploy` (ใช้ `wrangler.jsonc`)
-- Pages: build command เว้นว่าง, output directory `public`
+เว็บจริง: https://ariya-checklist.pages.dev/ push แล้ว deploy เอง
+โฟลเดอร์ที่เสิร์ฟกำหนดใน `wrangler.jsonc` (`public`) ไม่ต้องมี build command
 
 ## ดูในเครื่อง
 
-`npx wrangler dev`
+`npx wrangler pages dev`
 
 ฟอนต์ Chonburi และ IBM Plex Sans Thai Looped ใช้สัญญาอนุญาต OFL-1.1

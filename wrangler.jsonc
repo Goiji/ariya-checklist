@@ -1,5 +1,6 @@
 {
+  // Cloudflare Pages อ่านค่านี้แล้วเสิร์ฟเฉพาะโฟลเดอร์ public
   "name": "ariya-checklist",
   "compatibility_date": "2026-12-01",
-  "assets": { "directory": "./public" }
+  "pages_build_output_dir": "./public"
 }
